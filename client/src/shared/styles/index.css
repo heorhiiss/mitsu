@@ -1,0 +1,25 @@
+:root {
+  font-family: 'Noto Sans', sans-serif;
+  font-size: 14px;
+  color: var(--light-text);
+  letter-spacing: 0.03em;
+}
+
+*,
+*::before,
+*::after {
+  font-family: inherit;
+  color: inherit;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg);
+  position: relative;
+}
+
+#portal {
+  position: absolute;
+  top: 0;
+  left: 0;
+}

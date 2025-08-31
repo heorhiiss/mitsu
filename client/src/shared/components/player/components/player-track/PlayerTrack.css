@@ -1,0 +1,23 @@
+.player-track {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  position: absolute;
+  bottom: 64px;
+  left: 0;
+  padding: 0 20px 16px;
+  justify-content: space-between;
+  z-index: 3;
+}
+
+.player-track__time {
+  flex: 0 0 60px;
+  color: var(--light);
+  font-size: 15px;
+  text-align: center;
+}
+
+.player-track__range {
+  flex: 0 0 calc(100% - 82px * 2);
+}

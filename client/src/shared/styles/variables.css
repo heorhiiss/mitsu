@@ -1,0 +1,30 @@
+:root {
+  /* Background colors */
+
+  --bg: #101010;
+  --bg-light: #161616;
+
+  /* General colors */
+
+  --black: #000000;
+
+  --dark-light: #242424;
+  --dark: #202020;
+
+  --light: #ffffff;
+  --light-dark: #dddddd;
+  --light-transparent: #ffffffc2;
+
+  --gray-light: #999999;
+  --gray-transparent: #99999980;
+
+  --blue: #00a4dc;
+  --blue-dark: #007bb8;
+  --blue-transparent: #00a4dc33;
+
+  /* Text colors */
+
+  --light-text: #ffffffbb;
+
+  --gray-text: #ffffff80;
+}

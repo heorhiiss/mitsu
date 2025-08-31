@@ -1,0 +1,77 @@
+.icon-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 42px;
+  width: 42px;
+  outline: none;
+  border: none;
+  cursor: pointer;
+  color: var(--light-dark);
+  border-radius: 50%;
+  transition: 0.2s background-color ease, 0.2s color ease;
+  padding: 0;
+}
+
+.icon-button--rounded {
+  border-radius: 50%;
+}
+
+.icon-button--square {
+  border-radius: 3px;
+}
+
+.icon-button--blue {
+  background-color: var(--blue);
+}
+
+.icon-button--blue:hover {
+  background-color: var(--blue-dark);
+}
+
+.icon-button--dark {
+  background-color: var(--dark);
+}
+
+.icon-button--dark:hover {
+  background-color: var(--dark-light);
+}
+
+.icon-button--transparent {
+  background-color: transparent;
+}
+
+.icon-button--transparent:hover {
+  background-color: var(--blue-transparent);
+  color: var(--blue);
+}
+
+.icon-button--small {
+  width: 32px;
+  height: 32px;
+}
+
+.icon-button--medium {
+  width: 36px;
+  height: 36px;
+}
+
+.icon-button--large {
+  width: 42px;
+  height: 42px;
+}
+
+.icon-button--small svg {
+  width: 16px;
+  height: 16px;
+}
+
+.icon-button--medium svg {
+  width: 20px;
+  height: 20px;
+}
+
+.icon-button--large svg {
+  width: 24px;
+  height: 24px;
+}

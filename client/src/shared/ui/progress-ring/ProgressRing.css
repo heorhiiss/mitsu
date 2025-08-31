@@ -1,0 +1,21 @@
+.progress-ring {
+  width: 54px;
+  height: 54px;
+  transform: rotate(-90deg);
+}
+
+.progress-ring circle {
+  fill: none;
+  stroke-width: 1.5;
+}
+
+.progress-ring .bg {
+  stroke: rgba(255, 255, 255, 0.2);
+}
+
+.progress-ring .progress {
+  stroke: var(--light);
+  stroke-dasharray: 100 100;
+  stroke-dashoffset: calc(100 - var(--percent));
+  transition: stroke-dashoffset 0.3s linear;
+}

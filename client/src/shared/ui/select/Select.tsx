@@ -1,0 +1,90 @@
+'use client';
+
+import { type FC, useRef, useState } from 'react';
+import { type SelectProps } from './Select.types';
+import SelectItem from './components/select-item/SelectItem';
+import './styles.css';
+import { cn } from '../../utils/cn/cn';
+import { Portal } from '../portal/Portal';
+import AbsolutePosition from '../../components/absolute-position/AbsolutePosition';
+import DetectOutsideClick from '../../components/detect-outside-click/DetectOutsideClick';
+import { DownChevronIcon } from '../icons/DownChevronIcon';
+import { UpChevronIcon } from '../icons/UpChevronIcon';
+
+const Select: FC<SelectProps> = ({
+  value,
+  options,
+  onChange,
+  itemProps,
+  className,
+  containerProps,
+  size = 'medium',
+  renderItemLabel,
+  renderSelectedLabel,
+  ...props
+}) => {
+  const [isOpen, setIsOpen] = useState(false);
+
+  const selectEl = useRef<HTMLDivElement>(null);
+
+  const toggle = () => setIsOpen((prev) => !prev);
+  const onClose = () => setIsOpen(false);
+
+  const selectedOption = options.find((item) => item.value === value)!;
+
+  const mainLabel = renderSelectedLabel ? renderSelectedLabel(selectedOption) : selectedOption.label;
+
+  const chevronIcon = isOpen ? <UpChevronIcon /> : <DownChevronIcon />;
+
+  const selectItems = options.map((item) => {
+    const label = renderItemLabel ? renderItemLabel(item) : item.label;
+    const isSelected = item.value === selectedOption.value;
+
+    const handleItemClick = () => {
+      onChange(item);
+      onClose();
+    };
+
+    return (
+      <SelectItem key={item.value} isSelected={isSelected} size={size} onClick={handleItemClick} {...itemProps}>
+        {label}
+      </SelectItem>
+    );
+  });
+
+  return (
+    <>
+      <div className={cn('select', size, className)} ref={selectEl} onClick={toggle} {...props}>
+        <span className="select__selected-label" role="button">
+          {mainLabel}
+        </span>
+        <div className="select__chevron">{chevronIcon}</div>
+      </div>
+      {isOpen && (
+        <Portal>
+          <DetectOutsideClick onOutsideClick={onClose} ignore={selectEl}>
+            <AbsolutePosition
+              anchor={selectEl}
+              dependenciesForRecalculation={[isOpen, value]}
+              position="bottom-start"
+              offset={5}
+            >
+              <ul
+                style={{
+                  width: selectEl.current?.clientWidth + 'px',
+                }}
+                {...containerProps}
+                className={cn('select__container', 'select__options', containerProps?.className)}
+                data-testid="select"
+              >
+                {selectItems}
+              </ul>
+            </AbsolutePosition>
+          </DetectOutsideClick>
+        </Portal>
+      )}
+    </>
+  );
+};
+
+export default Select;

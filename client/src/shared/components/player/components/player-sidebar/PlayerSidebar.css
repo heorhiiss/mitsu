@@ -1,0 +1,60 @@
+.player-sidebar {
+  position: absolute;
+  top: 0;
+  width: 28vw;
+  background-color: var(--bg);
+  height: 100vh;
+  z-index: 4;
+}
+
+.player-sidebar__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 18px 16px 24px;
+  position: sticky;
+  top: 0;
+  left: 0;
+  background-color: var(--bg-light);
+  z-index: 2;
+  gap: 20px;
+}
+
+.player-sidebar__header-title {
+  color: var(--light);
+}
+
+.player-sidebar__input {
+  display: flex;
+  gap: 4px;
+  color: var(--light-text);
+  align-items: center;
+  border: 1px solid var(--gray-transparent);
+  border-radius: 3px;
+  padding: 4px 6px;
+  margin-left: auto;
+}
+
+.player-sidebar__input-field {
+  background: none;
+  border: none;
+  outline: none;
+  width: 140px;
+  font-size: 12px;
+  color: var(--light);
+}
+
+.player-sidebar__input-icon {
+  height: 16px;
+  width: 16px;
+}
+
+.player-sidebar__list {
+  overflow-y: auto;
+}
+
+.player-sidebar__container {
+  height: 100%;
+  position: relative;
+  overflow-y: auto;
+}

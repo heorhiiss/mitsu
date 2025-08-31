@@ -1,0 +1,15 @@
+.logo {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.logo-icon {
+  color: var(--blue);
+}
+
+.logo-text {
+  color: var(--light);
+  font-size: 20px;
+  font-weight: 600;
+}

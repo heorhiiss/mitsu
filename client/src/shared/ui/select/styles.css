@@ -1,0 +1,59 @@
+.select {
+  background-color: var(--dark);
+  color: var(--gray-text);
+  transition: 0.3s color, 0.3s border, 0.3s background-color;
+  border-radius: 3px; /* Replace with your $rounded-lg value */
+  padding: 8px 16px; /* Replace with sp(2) sp(4) */
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  justify-content: space-between;
+  gap: 16px; /* Replace with sp(4) */
+  cursor: pointer;
+}
+
+.select.large {
+  height: 42px;
+}
+
+.select.medium {
+  height: 36px;
+}
+
+.select.small {
+  height: 32px;
+}
+
+.select:hover {
+  background-color: var(--dark-light);
+}
+
+.select__selected-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 13px;
+  color: var(--blue);
+  font-weight: 500;
+}
+
+.select__chevron {
+  color: var(--blue);
+  padding-top: 3px;
+}
+
+.select__chevron svg {
+  height: 16px;
+  width: 16px;
+}
+
+.select__container {
+  background-color: var(--dark);
+  border-radius: 3px; /* Replace with your $rounded-lg value */
+  box-shadow: 0 0 3px 0 rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.select__options {
+  max-height: calc(100vh / 3); /* Replace with $screen-height / 3 */
+  overflow: auto;
+}

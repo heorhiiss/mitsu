@@ -1,0 +1,40 @@
+.select__item {
+  padding: 0 16px;
+  cursor: pointer;
+  line-height: 1.3;
+  border-radius: 3px;
+  background-color: var(--dark);
+  font-size: 13px;
+  color: var(--gray-text);
+  display: flex;
+  align-items: center;
+  font-weight: 500;
+}
+
+.select__item.selected {
+  color: var(--blue);
+}
+
+.select__item:hover {
+  background-color: var(--dark-light);
+}
+
+.select__item.large {
+  height: 42px;
+}
+
+.select__item.medium {
+  height: 36px;
+}
+
+.select__item.small {
+  height: 32px;
+}
+
+.select__item:first-child {
+  padding-top: 2px;
+}
+
+.select__item:last-child {
+  padding-bottom: 2px;
+}

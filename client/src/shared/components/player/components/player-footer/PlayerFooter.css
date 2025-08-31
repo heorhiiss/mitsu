@@ -1,0 +1,40 @@
+.player-footer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  padding: 0 22px 22px 22px;
+  display: flex;
+  gap: 48px;
+  align-items: center;
+  width: 100%;
+  z-index: 3;
+}
+
+.player-footer__controls {
+  display: flex;
+  gap: 12px;
+}
+
+.player-footer__icon {
+  color: var(--light);
+}
+
+.player-footer__endtime {
+  color: var(--light);
+  font-size: 15px;
+}
+
+.player-footer__actions {
+  margin-left: auto;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.player-footer__actions > * {
+  flex: 0 0 auto;
+}
+
+.player-footer__range {
+  width: 135px !important;
+}

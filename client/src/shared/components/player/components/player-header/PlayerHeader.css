@@ -1,0 +1,26 @@
+.player-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 16px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+}
+
+.player-header__title {
+  font-size: 17px;
+  color: var(--light);
+}
+
+.player-header__button {
+  color: var(--light);
+}
+
+.player-header__actions {
+  margin-left: auto;
+  display: flex;
+  gap: 12px;
+}

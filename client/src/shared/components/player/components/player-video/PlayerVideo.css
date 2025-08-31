@@ -1,0 +1,25 @@
+.player__video {
+  height: 100%;
+  width: 100%;
+}
+
+.player-subtitles {
+  position: absolute;
+  width: 100%;
+  left: 50%;
+  max-width: 1200px;
+  transform: translateX(-50%);
+  transition: bottom 0.3s ease;
+}
+
+.player-subtitles text {
+  font-family: 'SF Pro Display', sans-serif;
+  font-weight: 900;
+}
+
+@font-face {
+  font-family: 'SF Pro Display';
+  src: url('/public/sfprodisplaybold.otf') format('opentype');
+  font-weight: bold;
+  font-style: normal;
+}

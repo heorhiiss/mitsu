@@ -1,0 +1,13 @@
+.media-container__title {
+  font-size: 22px;
+  font-weight: 500;
+  padding: 0 56px;
+  margin-bottom: 16px;
+}
+
+.media-container__content {
+  display: grid;
+  gap: 20px;
+  padding: 0 56px;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+}

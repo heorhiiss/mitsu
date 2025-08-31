@@ -1,0 +1,26 @@
+.dropdown__item {
+  color: var(--light);
+  transition: 0.3s background-color, 0.3s color;
+  background-color: var(--dark);
+  padding: 8px 16px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.dropdown__item:hover {
+  color: var(--light-dark);
+  background-color: var(--dark-light);
+}
+
+.dropdown__item.start-icon,
+.dropdown__item.end-icon {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.dropdown__item.start-icon svg,
+.dropdown__item.end-icon svg {
+  width: 18px;
+  height: 18px;
+}

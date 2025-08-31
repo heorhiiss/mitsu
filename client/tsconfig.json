@@ -1,0 +1,17 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./tsconfig.app.json" },
+    { "path": "./tsconfig.node.json" }
+  ],
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/shared/*": ["src/shared/*"],
+      "@/queries/*": ["src/queries/*"],
+      "@/app/*": ["src/app/*"],
+      "@/search/*": ["src/search/*"],
+      "@/home/*": ["src/home/*"],
+    },
+  }
+}

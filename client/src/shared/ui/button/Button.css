@@ -1,0 +1,78 @@
+.button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 42px;
+  outline: none;
+  border: none;
+  cursor: pointer;
+  color: var(--light-dark);
+  border-radius: 3px;
+  transition: 0.2s background-color ease, 0.2s color ease;
+  padding: 0;
+  background-color: var(--blue);
+  padding: 0 16px;
+  font-weight: 500;
+}
+
+.button--blue {
+  background-color: var(--blue);
+}
+
+.button--dark {
+  background-color: var(--dark);
+  color: var(--light-text);
+}
+
+.button--blue:hover {
+  background-color: var(--blue-dark);
+}
+
+.button--dark:hover {
+  background-color: var(--dark-light);
+}
+
+.button--rounded {
+  border-radius: 20px;
+}
+
+.button--square {
+  border-radius: 3px;
+}
+
+.button--blue {
+  background-color: var(--blue);
+}
+
+.button--blue:hover {
+  background-color: var(--blue-dark);
+}
+
+.button--dark {
+  background-color: var(--dark);
+}
+
+.button--dark:hover {
+  background-color: var(--dark-light);
+}
+
+.button--transparent {
+  background-color: transparent;
+}
+
+.button--transparent:hover {
+  background-color: var(--blue-transparent);
+  color: var(--blue);
+}
+
+.button--small {
+  height: 32px;
+}
+
+.button--medium {
+  height: 36px;
+}
+
+.button--large {
+  height: 42px;
+}
