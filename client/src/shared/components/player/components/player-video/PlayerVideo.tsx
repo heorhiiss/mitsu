@@ -2,7 +2,7 @@ import { forwardRef, Fragment, useEffect, useRef, useState } from 'react';
 import { useMedia } from '../../providers/MediaProvider';
 import './PlayerVideo.css';
 import { usePlayer } from '../../providers/PlayerProvider';
-import { useSubtitles } from '../../../../../queries/useSubtitles';
+import { useSubtitlesQuery } from '../../queries/use-subtitles-query/useSubtitlesQuery';
 
 export const PlayerVideo = forwardRef<HTMLVideoElement>((_, ref) => {
   const { currentEpisode, episodes } = useMedia();
@@ -13,56 +13,68 @@ export const PlayerVideo = forwardRef<HTMLVideoElement>((_, ref) => {
   const videoUrl = episode!.sources[0].url;
   const subtitlesUrl = episode?.sources[0].subtitles.find((item) => item.lang === subtitlesLang)?.url!;
 
-  const { data } = useSubtitles(subtitlesUrl); // TODO: Better to download all of them at the beginning
+  const { data } = useSubtitlesQuery(subtitlesUrl); // TODO: Better to download all of them at the beginning
 
-  const currentSubtitleLine = data ? getCurrentSubtitleLine(fixVttAddHours(data), currentTime)! : null;
+  const fixedSubtitles = data ? fixVttAddHours(data) : ''; // Some subtitles don't have hours in timestamps, breaking the parser. For example, subs for Porco Rosso by aniwatch
+
+  const currentSubtitleLine = data ? getCurrentSubtitleLine(fixedSubtitles, currentTime)! : null;
 
   return (
     <>
       <video className="player__video" ref={ref} src={videoUrl} crossOrigin="anonymous" autoPlay />
       {data && currentSubtitleLine && (
-        <SVGSubtitles bottom={isControlsOpen ? '5%' : '2.5%'} line={currentSubtitleLine} height={225} fontSize={50} />
+        <SVGSubtitles
+          bottom={isControlsOpen ? '5%' : '2.5%'}
+          line={currentSubtitleLine}
+          height={225}
+          width={1100}
+          fontSize={55}
+        />
       )}
     </>
   );
 });
 
-function getCurrentSubtitleLine(vttData: string | undefined, currentTime: number): string | null {
-  if (!vttData) return null;
+function getCurrentSubtitleLine(data: string | undefined, currentTime: number): string | null {
+  if (!data) return null;
 
-  // Parse VTT cues
-  const cues = [];
-  const regex = /(\d{2}:\d{2}:\d{2}\.\d{3}) --> (\d{2}:\d{2}:\d{2}\.\d{3})\s+([\s\S]*?)(?=\n\n|\n*$)/g;
-  let match;
-  while ((match = regex.exec(vttData)) !== null) {
-    const [, start, end, text] = match;
-    const toSeconds = (s: string) => {
-      const [h, m, rest] = s.split(':');
-      const [sec, ms] = rest.split('.');
-      return +h * 3600 + +m * 60 + +sec + +ms / 1000;
-    };
-    cues.push({
-      start: toSeconds(start),
-      end: toSeconds(end),
-      text: text.replace(/\n/g, ' ').trim(),
-    });
-  }
+  const toSeconds = (s: string) => {
+    const [h, m, rest] = s.split(':');
+    const [sec, ms] = rest.split('.');
+    return +h * 3600 + +m * 60 + +sec + +ms / 1000;
+  };
 
-  // Find current cue
+  const cues = data
+    .replace(/\r\n/g, '\n')
+    .split(/\n\n+/)
+    .map((block) => {
+      const lines = block.split('\n').filter(Boolean);
+      if (lines.length < 2) return null;
+
+      // If the first line is a number, drop it
+      if (/^\d+$/.test(lines[0])) lines.shift();
+
+      const [start, end] = lines[0].includes(' --> ') ? lines[0].split(' --> ') : lines[0].split(',');
+      const text = lines.slice(1).join(' ').trim();
+
+      return { start: toSeconds(start), end: toSeconds(end), text };
+    })
+    .filter(Boolean) as { start: number; end: number; text: string }[];
+
   const cue = cues.find((c) => currentTime >= c.start && currentTime <= c.end);
-
   return cue ? cue.text : null;
 }
 
 function fixVttAddHours(vttString: string) {
-  // Regex for timestamp without hours: MM:SS.mmm --> MM:SS.mmm
-  const timestampNoHours = /(\d{2}:\d{2}\.\d{3})\s*-->\s*(\d{2}:\d{2}\.\d{3})/g;
-
-  // Replace with hours added
-  return vttString.replace(timestampNoHours, (match, start, end) => {
-    const pad = (t: string) => (t.length === 9 ? `00:${t}` : t); // "MM:SS.mmm" = 9 chars
-    return `${pad(start)} --> ${pad(end)}`;
-  });
+  // Match timestamp cues: start --> end
+  // Start and/or end can be MM:SS.mmm or HH:MM:SS.mmm
+  return vttString.replace(
+    /(\d{2}:\d{2}\.\d{3}|\d{2}:\d{2}:\d{2}\.\d{3})\s*-->\s*(\d{2}:\d{2}\.\d{3}|\d{2}:\d{2}:\d{2}\.\d{3})/g,
+    (match, start, end) => {
+      const pad = (t: string) => (/^\d{2}:\d{2}\.\d{3}$/.test(t) ? `00:${t}` : t);
+      return `${pad(start)} --> ${pad(end)}`;
+    },
+  );
 }
 
 interface SVGSubtitlesProps {
@@ -113,7 +125,7 @@ const parseHTMLTags = (line: string): TextPart[] => {
 
 const SVGSubtitles: React.FC<SVGSubtitlesProps> = ({
   line,
-  width = 900,
+  width = 1100,
   bottom = '10%',
   height = 100,
   fontSize = 80,
@@ -121,7 +133,7 @@ const SVGSubtitles: React.FC<SVGSubtitlesProps> = ({
   fill = 'white',
   stroke = 'black',
   strokeWidth = 8,
-  maxWidth = 900,
+  maxWidth = 1100,
 }) => {
   const [lines, setLines] = useState<TextPart[][]>([]);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);

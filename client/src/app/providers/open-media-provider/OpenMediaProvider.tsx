@@ -28,10 +28,12 @@ export const OpenMediaProvider: FC<PropsWithChildren> = ({ children }) => {
   const openMedia = (media: OpenMedia) => {
     setIsOpen(true);
     setMedia(media);
+    document.body.style.overflow = 'hidden';
   };
 
   const closeMedia = () => {
     setIsOpen(false);
+    document.body.style.overflow = 'auto';
   };
 
   const value = {

@@ -1,6 +1,6 @@
 import { Routes, Route } from 'react-router-dom';
-import { SearchPage } from '@/search/index';
-import { HomePage } from '@/home/index';
+import { SearchPage } from '@/search';
+import { HomePage } from '@/home';
 
 export const Router = () => {
   return (

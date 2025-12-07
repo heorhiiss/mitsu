@@ -17,5 +17,5 @@ export default defineConfig({
       '@/search': path.resolve(__dirname, './src/search'),
     },
   },
-  envPrefix: 'EXPOSED_',
+  envPrefix: 'PUBLIC__',
 });

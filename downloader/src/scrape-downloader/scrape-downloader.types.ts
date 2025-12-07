@@ -4,4 +4,5 @@ export interface DownloadRequestBody {
   folderName: string;
   quality: string;
   id: string;
+  filePath: string;
 }

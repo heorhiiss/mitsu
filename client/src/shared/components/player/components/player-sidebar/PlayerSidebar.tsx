@@ -1,9 +1,6 @@
 import { AnimatePresence, motion } from 'motion/react';
-import { useDownloadEpisode } from '../../../../../queries/useDownloadEpisode';
-import { cn } from '../../../../utils/cn/cn';
+import { useDownloadEpisodeMutation } from '../../../../mutations/use-download-episode-mutation/useDownloadEpisodeMutation';
 import { IconButton } from '../../../../ui/icon-button/IconButton';
-import { DownloadCompleteIcon } from '../../../../ui/icons/DownloadComplete';
-import { DownloadIcon } from '../../../../ui/icons/DownloadIcon';
 import { SearchIcon } from '../../../../ui/icons/SearchIcon';
 import { useMedia } from '../../providers/MediaProvider';
 import './PlayerSidebar.css';
@@ -13,7 +10,7 @@ import { PlayerEpisode } from '../player-episode/PlayerEpisode';
 
 export const PlayerSidebar = () => {
   const { episodes, currentEpisode, id, setEpisode } = useMedia();
-  const { downloadEpisode } = useDownloadEpisode();
+  const { downloadEpisode } = useDownloadEpisodeMutation();
   const { isOpen, closeSidebar } = usePlayerSidebar();
 
   const handleDownload = (episode: number) => downloadEpisode({ mediaId: id, episodeNumber: episode });

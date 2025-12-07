@@ -9,18 +9,18 @@ import { BASE_DOWNLOAD_FOLDER } from 'src/constants/general';
 import fs from 'fs-extra';
 import { getSubtitlesLangByUrl } from 'src/utils/get-subtitles-lang-by-url';
 import { franc } from 'franc';
+import { ProgressService } from 'src/progress/progress.service';
 
 const TEMP_BASE_LOCATION = path.join(process.cwd(), 'temp');
 
 @Injectable()
 export class ScrapeDownloaderService {
-  private _progress: Record<string, number> = {};
-
-  constructor(private readonly RetrieverService: RetrieverService) {}
+  constructor(
+    private readonly RetrieverService: RetrieverService,
+    private readonly ProgressService: ProgressService,
+  ) {}
 
   async download(m3u8Url: string, filePath: string, loadingId: string) {
-    this._progress[loadingId] = 0;
-
     const fileName = path.basename(filePath);
 
     const tempFolderPath = path.join(TEMP_BASE_LOCATION, btoa(loadingId));
@@ -56,7 +56,9 @@ export class ScrapeDownloaderService {
       await fs.writeFile(tsPath, cleanBuf);
       tsFiles.push(tsPath);
 
-      this._progress[loadingId] = Math.round(((i + 1) / segments.length) * 100);
+      console.log(`Downloaded segment ${i + 1} / ${segments.length}`);
+
+      this.ProgressService.updateProgress(loadingId, Math.round(((i + 1) / segments.length) * 100));
     }
 
     // 4) binary-concatenate all .ts into a single big.ts
@@ -113,24 +115,18 @@ export class ScrapeDownloaderService {
     try {
       for (const f of tsFiles) fs.unlinkSync(f);
       fs.unlinkSync(fullTsPath);
-      await fs.rmdir(tempDir);
+      // await fs.rmdir(tempDir);
     } catch (e) {
       // ignore cleanup errors
     }
 
-    await fs.copy(tempFolderPath, resultFolderPath, { overwrite: true }).catch(() => fs.remove(tempFolderPath));
-    await fs.remove(tempFolderPath);
+    await fs.copy(tempFolderPath, resultFolderPath, { overwrite: true }); //.catch(() => fs.remove(tempFolderPath));
+    // await fs.remove(tempFolderPath);
 
-    delete this._progress[loadingId];
-  }
-
-  getProgress() {
-    return this._progress;
+    this.ProgressService.finishDownloading(loadingId);
   }
 
   async downloadSubtitles(urls: string[], loadingId: string) {
-    if (!this._progress[loadingId]) this._progress[loadingId] = 0;
-
     const tempFolderPath = path.join(TEMP_BASE_LOCATION, btoa(loadingId));
 
     await fs.ensureDir(tempFolderPath);

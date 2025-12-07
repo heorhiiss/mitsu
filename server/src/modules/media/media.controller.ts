@@ -1,14 +1,4 @@
-import {
-  BadRequestException,
-  Body,
-  Controller,
-  Delete,
-  Get,
-  NotFoundException,
-  Param,
-  Post,
-  Query,
-} from '@nestjs/common';
+import { BadRequestException, Body, Controller, Delete, Get, Param, Post, Query } from '@nestjs/common';
 import { MediaService } from './media.service';
 import { validatePositiveNumber } from '../../shared/utils/validate-number';
 import { PAGE_SIZE } from '../../shared/consts';
@@ -39,16 +29,11 @@ export class MediaController {
     @Query('type') type: string,
     @Query('status') status: string,
   ) {
-    const downloadedMedia = this.FilesService.detect();
-
     const mediaType = validateType(type);
 
-    await this.StorageService.updateProgress();
+    const downloadedMedia = await this.StorageService.getLoadedMediaIds();
 
-    const shownMediaIds =
-      status === 'loaded'
-        ? downloadedMedia.map((item) => Number(item.path)).concat(this.StorageService.getAllInProgressMedia())
-        : undefined;
+    const shownMediaIds = status === 'loaded' ? downloadedMedia : undefined;
 
     const offset = PAGE_SIZE * (validatePositiveNumber(page, 1) - 1);
 
@@ -60,37 +45,34 @@ export class MediaController {
       ids: shownMediaIds,
     });
 
-    const responseData = data.map((media) => {
-      const isLoaded = !(
-        !downloadedMedia.find((item) => item.path === media.id.toString()) ||
-        downloadedMedia.find((item) => item.path === media.id.toString())!.content.length === 0
-      );
+    const dataWithDownloadProgress = Promise.all(
+      data.map(async (item) => {
+        const storageItems = await this.StorageService.getLoadedMedia(item.id, 1);
 
-      const progress = this.StorageService.getProgress(media.id, 1);
-      const loadingPercentage = !isLoaded && progress !== null ? progress : null;
+        const isDownloadingOrDownloaded = storageItems.some((item) => item);
 
-      return {
-        ...media,
-        loadingPercentage,
-        isLoaded,
-      };
-    });
+        if (isDownloadingOrDownloaded) {
+          const preferredSource = storageItems.reduce(
+            (prev, curr) => (prev.downloadProgress > curr.downloadProgress ? prev : curr),
+            storageItems[0],
+          );
 
-    return responseData;
-  }
+          return {
+            ...item,
+            downloadProgress: preferredSource.downloadProgress,
+            downloadStatus: preferredSource.status,
+          };
+        }
 
-  @Get(':id/:episode')
-  async getOne(@Param('id') mediaId: string, @Param('episode') episodeNumber: string) {
-    const validatedId = validatePositiveNumber(mediaId);
-    const validatedEpisode = validatePositiveNumber(episodeNumber);
+        return {
+          ...item,
+          downloadProgress: null,
+          downloadStatus: 'NOT_LOADED',
+        };
+      }),
+    );
 
-    if (!validatedId || !validatedEpisode) throw new NotFoundException();
-
-    const episode = this.FilesService.getMediaFiles(validatedId);
-
-    if (!episode) throw new NotFoundException();
-
-    return episode;
+    return dataWithDownloadProgress;
   }
 
   @Delete(':id')

@@ -20,6 +20,10 @@
   width: 900px;
 }
 
+.search-page__filters-container > .select {
+  flex: 3 0 auto;
+}
+
 .search-page__input-container .button {
   height: 46px;
   font-weight: 600;

@@ -6,6 +6,7 @@ import { MediaModule } from './modules/media/media.module';
 import { ServeStaticModule } from '@nestjs/serve-static';
 import path from 'path';
 import { WatchModule } from './modules/watch/watch.module';
+import { RedisModule } from './modules/redis/redis.module';
 
 @Module({
   imports: [
@@ -17,6 +18,7 @@ import { WatchModule } from './modules/watch/watch.module';
         fallthrough: false,
       },
     }),
+    RedisModule,
     DrizzleModule,
     ConfigModule.forRoot({ isGlobal: true }),
     FilesModule,

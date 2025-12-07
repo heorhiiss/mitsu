@@ -1,6 +1,6 @@
-import { prepareAnime } from "../utils/prepare-anime";
-import { prepareMappings } from "../../shared/utils/prepare-mappings";
-import { fetchAnilistAnime } from "../api/fetch-anilist-anime/fetch-anilist-anime";
+import { prepareAnime } from '../utils/prepare-anime';
+import { prepareMappings } from '../../shared/utils/prepare-mappings';
+import { fetchAnilistAnime } from '../api/fetch-anilist-anime/fetch-anilist-anime';
 import {
   associateGenres,
   insertMedia,
@@ -11,21 +11,21 @@ import {
   insertScrapeSources,
   insertTitles,
   hideMedia,
-} from "../../shared/services/mutations";
-import { prepareGenres } from "../../shared/utils/prepare-genres";
-import { fetchAniwatchEpisodes } from "../api/fetch-aniwatch-episodes/fetch-aniwatch-episodes";
-import { prepareTitles } from "../../shared/utils/prepare-titles";
-import { prepareEpisodesMappings } from "../utils/prepare-episode-mappings";
-import { prepareScrapeSources } from "../utils/prepare-scrape-sources";
-import { getIdMappings } from "../../shared/utils/get-id-mappings";
-import Logger from "../../shared/utils/logger";
-import { transaction } from "../../shared/services/transaction";
-import { prepareEpisodes } from "../../shared/utils/prepare-episodes";
-import { prepareSlug } from "../utils/prepare-slug";
-import { getEpisodes } from "../utils/get-episodes";
-import { ANILIST_ID, ANIME_TYPE, MOVIE_TYPE } from "../../shared/constants/general";
-import { generateMovieEpisode } from "../../shared/utils/generateMovieEpisode";
-import { prepareGenresAssociation } from "../../shared/utils/prepareGenresAssociation";
+} from '../../shared/services/mutations';
+import { prepareGenres } from '../../shared/utils/prepare-genres';
+import { fetchAniwatchEpisodes } from '../api/fetch-aniwatch-episodes/fetch-aniwatch-episodes';
+import { prepareTitles } from '../../shared/utils/prepare-titles';
+import { prepareEpisodesMappings } from '../utils/prepare-episode-mappings';
+import { prepareScrapeSources } from '../utils/prepare-scrape-sources';
+import { getIdMappings } from '../../shared/utils/get-id-mappings';
+import Logger from '../../shared/utils/logger';
+import { transaction } from '../../shared/services/transaction';
+import { prepareEpisodes } from '../../shared/utils/prepare-episodes';
+import { prepareSlug } from '../utils/prepare-slug';
+import { getEpisodes } from '../utils/get-episodes';
+import { ANILIST_ID, ANIME_TYPE, MOVIE_TYPE } from '../../shared/constants/general';
+import { generateMovieEpisode } from '../../shared/utils/generateMovieEpisode';
+import { prepareGenresAssociation } from '../../shared/utils/prepareGenresAssociation';
 
 export async function populateNewAnime(anilistId: number) {
   await transaction(async (tx) => {

@@ -15,6 +15,7 @@ export class ScrapeDownloaderController {
   @Post('download')
   async downloadAnime(@Body() body: DownloadRequestBody) {
     const loadingId = body.id;
+    const filePath = body.filePath;
 
     const { m3u8MasterUrl, subtitlesUrl } = await this.RetrieverService.retrieveMediaSources(body.url);
     const m3u8MasterFile = await this.RetrieverService.retrieveM3u8File(m3u8MasterUrl);
@@ -25,7 +26,7 @@ export class ScrapeDownloaderController {
     const prefferedQuality = qualities.find(({ resolution }) => resolution?.includes(body.quality)) || qualities[0];
 
     this.ScrapeDownloaderService.downloadSubtitles(subtitlesUrl, loadingId).then(() =>
-      this.ScrapeDownloaderService.download(prefferedQuality.url, path.join(body.folderName, body.fileName), loadingId),
+      this.ScrapeDownloaderService.download(prefferedQuality.url, filePath, loadingId),
     );
   }
 }

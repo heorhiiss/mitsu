@@ -1,0 +1,58 @@
+.player-loader {
+  height: 100%;
+  width: 100%;
+  background-color: var(--black);
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.spinner {
+  display: block;
+}
+
+.spinner__rot {
+  transform-origin: 24px 24px;
+  animation: rot 1s linear infinite;
+}
+
+.spinner__base {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.2);
+  stroke-width: 2;
+}
+
+.spinner__arc {
+  fill: none;
+  stroke: var(--light);
+  stroke-width: 2;
+  stroke-linecap: round;
+  transform-origin: 24px 24px;
+  animation: dash 2.5s ease-in-out infinite, rot 2.3s linear infinite;
+}
+
+/* Arc length pulsing */
+@keyframes dash {
+  0% {
+    stroke-dasharray: 6 118;
+  }
+  40% {
+    stroke-dasharray: 80 44;
+  }
+  60% {
+    stroke-dasharray: 80 44;
+  }
+  100% {
+    stroke-dasharray: 6 118;
+  }
+}
+
+/* Continuous rotation */
+@keyframes rot {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -3,10 +3,12 @@ import { useQuery } from '@tanstack/react-query';
 
 const queryFn = (id: number) => axiosInstance.get<Media[]>(`/watch/${id}`);
 
-export const useWatchMedia = (mediaId: number) => {
+export const WATCH_MEDIA_QUERY_KEY = 'WATCH_MEDIA';
+
+export const useWatchQuery = (mediaId: number) => {
   const { data, isLoading } = useQuery({
     queryFn: () => queryFn(mediaId),
-    queryKey: ['WATCH_MEDIA'],
+    queryKey: [WATCH_MEDIA_QUERY_KEY, mediaId],
     refetchInterval: 10000,
   });
 

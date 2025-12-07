@@ -1,21 +1,22 @@
 import { axiosInstance } from '@/shared/modules/axios';
 import { useMutation } from '@tanstack/react-query';
 
-interface DownloadOptions {
+interface DownloadData {
   mediaId: number;
+  source?: string;
   episodeNumber: number;
 }
 
-const mutationFn = (options: DownloadOptions) =>
+const mutationFn = (options: DownloadData) =>
   axiosInstance.post(`/media/${options.mediaId}/download`, {
-    source: 'ANIWATCH',
+    source: options.source,
     episode: options.episodeNumber,
   });
 
-export const useDownloadEpisode = () => {
+export const useDownloadEpisodeMutation = () => {
   const { mutate } = useMutation({ mutationFn: mutationFn });
 
-  const downloadEpisode = (options: DownloadOptions) => {
+  const downloadEpisode = (options: DownloadData) => {
     mutate(options);
   };
 

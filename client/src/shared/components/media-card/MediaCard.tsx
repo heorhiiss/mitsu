@@ -9,32 +9,37 @@ import './MediaCard.css';
 import { useOpenMedia } from '../../../app/providers/open-media-provider/OpenMediaProvider';
 import { cn } from '../../utils/cn/cn';
 import { ProgressRing } from '../../ui/progress-ring/ProgressRing';
-import { useDownloadEpisode } from '../../../queries/useDownloadEpisode';
+import { useDownloadEpisodeMutation } from '../../mutations/use-download-episode-mutation/useDownloadEpisodeMutation';
 import { DownloadIcon } from '../../ui/icons/DownloadIcon';
+import { MediaType } from '@/shared/types/media';
 
 interface Props {
   title: string;
   year: number;
-  loadingPercentage: null | number;
   coverImage: string;
   id: number;
-  isLoaded: boolean;
+  downloadStatus: 'NOT_LOADED' | 'LOADING' | 'LOADED';
+  downloadProgress: number;
+  type: MediaType;
 }
 
-export const MediaCard: FC<Props> = ({ title, year, coverImage, loadingPercentage, isLoaded, id }) => {
+export const MediaCard: FC<Props> = ({ title, year, coverImage, downloadProgress, downloadStatus, id, type }) => {
   const { openMedia } = useOpenMedia();
-  const { downloadEpisode } = useDownloadEpisode();
+  const { downloadEpisode } = useDownloadEpisodeMutation();
+
+  const isLoaded = downloadStatus === 'LOADED';
+  const isLoading = downloadStatus === 'LOADING';
 
   return (
-    <li className={cn('media-card', loadingPercentage && 'media-card_loadig')}>
+    <li className={cn('media-card', isLoading && 'media-card_loadig')}>
       <div className="media-card__img-container">
         <img className="media-card__img" alt={title} src={coverImage} />
-        <div className="media-card__overlay"></div>
+        <div className="media-card__overlay" />
 
-        {loadingPercentage && <span className="media-card__loaded-percentage">{loadingPercentage}%</span>}
+        {isLoading && <span className="media-card__loaded-percentage">{downloadProgress}%</span>}
 
-        {loadingPercentage ? (
-          <ProgressRing percentage={loadingPercentage} />
+        {isLoading ? (
+          <ProgressRing percentage={downloadProgress} />
         ) : isLoaded ? (
           <div className="media-card__play-button">
             <IconButton onClick={() => openMedia({ id, episode: 1 })}>
@@ -43,7 +48,11 @@ export const MediaCard: FC<Props> = ({ title, year, coverImage, loadingPercentag
           </div>
         ) : (
           <div className="media-card__play-button">
-            <IconButton onClick={() => downloadEpisode({ mediaId: id, episodeNumber: 1 })}>
+            <IconButton
+              onClick={() =>
+                downloadEpisode({ mediaId: id, episodeNumber: 1, source: type === 'ANIME' ? 'ANIWATCH' : 'YTS' })
+              }
+            >
               <DownloadIcon />
             </IconButton>
           </div>

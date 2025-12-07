@@ -7,11 +7,7 @@
   "compilerOptions": {
     "baseUrl": ".",
     "paths": {
-      "@/shared/*": ["src/shared/*"],
-      "@/queries/*": ["src/queries/*"],
-      "@/app/*": ["src/app/*"],
-      "@/search/*": ["src/search/*"],
-      "@/home/*": ["src/home/*"],
+      "@/*": ["src/*"],
     },
   }
 }

@@ -13,7 +13,7 @@ export interface SelectProps extends Omit<ComponentProps<'div'>, 'onChange'> {
   itemProps?: ComponentProps<'li'>;
   containerProps?: ComponentProps<'ul'>;
   i18n?: boolean;
-  onChange: (option: Option) => void;
+  onChange: (option: string) => void;
   renderItemLabel?: (option: Option) => string;
   renderSelectedLabel?: (option: Option) => string;
 }

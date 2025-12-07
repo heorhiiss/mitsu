@@ -6,7 +6,7 @@ const queryFn = (query: string) => axiosInstance.get<Media[]>(`/media?query=${qu
 
 export const SEARCH_MEDIA_QUERY_KEY = 'SEARCH_MEDIA';
 
-export const useSearchMedia = (query: string) => {
+export const useSearchMediaQuery = (query: string) => {
   const { data, isLoading } = useQuery({
     queryFn: () => queryFn(query),
     queryKey: [SEARCH_MEDIA_QUERY_KEY, query],

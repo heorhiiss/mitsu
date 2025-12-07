@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { useOpenMedia } from '../providers/open-media-provider/OpenMediaProvider';
-import { MediaPlayer } from '../../shared/components/media-player/MediaPlayer';
+import { Player } from '../../shared/components/player/components/player/Player';
 import './PersistentPlayer.css';
 
 export const PersistentPlayer = () => {
@@ -18,7 +18,7 @@ export const PersistentPlayer = () => {
           transition={{ duration: 0.1 }}
           className="persistent-player"
         >
-          <MediaPlayer onClose={closeMedia} {...media} />
+          <Player onClose={closeMedia} {...media} />
         </motion.div>
       )}
     </AnimatePresence>

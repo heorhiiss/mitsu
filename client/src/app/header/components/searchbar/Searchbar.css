@@ -1,0 +1,22 @@
+.searchbar {
+  background-color: var(--bg-light);
+  height: 46px;
+  border-radius: 5px;
+  width: 500px;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.searchbar__input {
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 5px;
+  padding: 0 16px;
+  font-size: 16px;
+  background-color: transparent;
+  color: var(--text);
+  outline: none;
+}

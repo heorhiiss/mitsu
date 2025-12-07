@@ -11,7 +11,6 @@ export interface Media {
   title: string;
   description: string;
   year: number;
-  isLoaded: boolean;
   episodesCount: number;
   hidden: boolean;
   background: null | string;
@@ -31,7 +30,11 @@ export interface Media {
   airedFrom: string;
   airedTo: string;
   season: string;
-  loadingPercentage: null | number;
+}
+
+export interface MediaWithLoadingInfo extends Media {
+  downloadStatus: 'NOT_LOADED' | 'LOADING' | 'LOADED';
+  downloadProgress: number;
 }
 
 export interface EpisodeSource {

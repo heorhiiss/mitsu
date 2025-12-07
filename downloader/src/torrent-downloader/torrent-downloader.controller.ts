@@ -1,7 +1,6 @@
 import { Body, Controller, Post } from '@nestjs/common';
 import { TorrentDownloaderService } from './torrent-downloader.service';
 import { TorrentDownloadRequestBody } from './torrent-downloader.types';
-import path from 'path';
 
 @Controller('torrent')
 export class TorrentDownloaderController {
@@ -10,7 +9,8 @@ export class TorrentDownloaderController {
   @Post('download')
   async downloadAnime(@Body() body: TorrentDownloadRequestBody) {
     const loadingId = body.id;
+    const filePath = body.filePath;
 
-    this.TorrentDownloaderService.download(body.hash, path.join(body.folderName, body.fileName), loadingId);
+    this.TorrentDownloaderService.download(body.hash, filePath, loadingId);
   }
 }

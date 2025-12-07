@@ -1,8 +1,8 @@
-import { useMyMedia } from '@/media/queries/use-my-media/useMyMedia';
+import { useMyMediaQuery } from '../../queries/use-my-media-query/useMyMediaQuery';
 import { MediaContainer } from '../../../shared/components/media-container/MediaContainer';
 
 export const HomePage = () => {
-  const { data } = useMyMedia();
+  const { data } = useMyMediaQuery();
 
   if (!data) return null;
 

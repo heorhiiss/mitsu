@@ -1,1 +1,1 @@
-export const API_PATH = import.meta.env.EXPOSED_API_BASE_PATH;
+export const API_PATH = import.meta.env.PUBLIC__API_BASE_PATH;

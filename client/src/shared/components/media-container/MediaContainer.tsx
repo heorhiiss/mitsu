@@ -1,10 +1,10 @@
 import { MediaCard } from '../media-card/MediaCard';
 import './MediaContainer.css';
 import { FC } from 'react';
-import { Media } from '@/shared/types/media';
+import { Media, MediaWithLoadingInfo } from '@/shared/types/media';
 
 interface Props {
-  data: Media[];
+  data: MediaWithLoadingInfo[];
 }
 
 export const MediaContainer: FC<Props> = ({ data }) => {
@@ -19,8 +19,9 @@ export const MediaContainer: FC<Props> = ({ data }) => {
             year={item.year}
             coverImage={item.largePoster}
             id={item.id}
-            loadingPercentage={item.loadingPercentage}
-            isLoaded={item.isLoaded}
+            downloadProgress={item.downloadProgress}
+            downloadStatus={item.downloadStatus}
+            type={item.type}
           />
         ))}
       </ul>

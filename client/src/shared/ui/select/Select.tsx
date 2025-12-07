@@ -41,7 +41,7 @@ const Select: FC<SelectProps> = ({
     const isSelected = item.value === selectedOption.value;
 
     const handleItemClick = () => {
-      onChange(item);
+      onChange(item.value);
       onClose();
     };
 

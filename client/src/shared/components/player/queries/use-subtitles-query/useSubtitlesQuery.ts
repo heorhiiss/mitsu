@@ -8,10 +8,12 @@ const queryFn = (url: string) =>
     },
   });
 
-export const useSubtitles = (url: string | null) => {
+export const SUBTITLES_QUERY_KEY = 'SUBTITLES';
+
+export const useSubtitlesQuery = (url: string | null) => {
   const { data } = useQuery({
     queryFn: () => queryFn(url!),
-    queryKey: ['SUBTITLES', url],
+    queryKey: [SUBTITLES_QUERY_KEY, url],
     refetchInterval: 0,
     enabled: !!url,
   });

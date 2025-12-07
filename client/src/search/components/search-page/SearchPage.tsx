@@ -1,24 +1,33 @@
 import { useState, type ChangeEvent } from 'react';
 import './SearchPage.css';
-import { useSearchMedia } from '../../queries/use-search-media/useSearchMedia';
+import { useSearchMediaQuery } from '../../queries/use-search-media-query/useSearchMediaQuery';
 import { MediaCard } from '../../../shared/components/media-card/MediaCard';
 import { Button } from '../../../shared/ui/button/Button';
 import Select from '../../../shared/ui/select/Select';
 import { IconButton } from '../../../shared/ui/icon-button/IconButton';
 import { CloseIcon } from '../../../shared/ui/icons/CloseIcon';
 import SortAscendingIcon from '@/shared/ui/icons/SortAscendingIcon';
+import { useSelectValue } from '@/shared/hooks/useSelectValue';
+import {
+  searchPageGenreOptions,
+  searchPageOwnershipOptions,
+  searchPageSortOptions,
+  searchPageTypeOptions,
+} from './SearchPage.constants';
 
 export const SearchPage = () => {
   const [value, setValue] = useState('');
 
-  const { data } = useSearchMedia(value);
+  const { data } = useSearchMediaQuery(value);
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
     setValue(e.target.value);
   };
 
-  const [option, setOption] = useState('my-library');
-  const [type, setType] = useState('anime');
+  const [ownershipValue, setOwnershipValue] = useState('my-library');
+  const [typeValue, setTypeValue] = useState('anime');
+  const [genreValue, setGenreValue] = useState('action');
+  const [sortValue, setSortValue] = useState('relevance');
 
   return (
     <div>
@@ -37,71 +46,33 @@ export const SearchPage = () => {
       <div style={{ display: 'flex', justifyContent: 'center' }}>
         <div className="search-page__filters-container">
           <Select
-            value={option}
+            value={ownershipValue}
             className="search-page__select"
-            onChange={(value) => setOption(value.value)}
+            onChange={setOwnershipValue}
             size="small"
-            options={[
-              {
-                value: 'my-library',
-                label: 'My Library',
-              },
-              {
-                value: 'all',
-                label: 'All Media',
-              },
-            ]}
+            options={searchPageOwnershipOptions}
           />
           <Select
-            value={type}
+            value={typeValue}
             className="search-page__select"
-            onChange={(value) => setType(value.value)}
+            onChange={setTypeValue}
             size="small"
-            options={[
-              {
-                value: 'anime',
-                label: 'Anime',
-              },
-              {
-                value: 'movies',
-                label: 'Movies',
-              },
-              {
-                value: 'series',
-                label: 'Series',
-              },
-              {
-                value: 'all',
-                label: 'All Media',
-              },
-            ]}
+            options={searchPageTypeOptions}
           />
           <Select
-            value="action"
+            value={genreValue}
             className="search-page__select"
-            onChange={() => {}}
+            onChange={setGenreValue}
             size="small"
-            options={[
-              { value: 'action', label: 'Action' },
-              { value: 'comedy', label: 'Comedy' },
-              { value: 'drama', label: 'Drama' },
-              { value: 'fantasy', label: 'Fantasy' },
-              { value: 'all', label: 'All Genres' },
-            ]}
+            options={searchPageGenreOptions}
           />
           <Select
-            value="relevance"
-            // className="search-page__select-sor"
-            onChange={() => {}}
+            value={sortValue}
+            className="search-page__select"
+            onChange={setSortValue}
             renderSelectedLabel={(option) => `Sort: ${option.label}`}
             size="small"
-            options={[
-              { value: 'relevance', label: 'Relevance' },
-              { value: 'year-desc', label: 'Year (Newest)' },
-              { value: 'year-asc', label: 'Year (Oldest)' },
-              { value: 'title-asc', label: 'Title (A-Z)' },
-              { value: 'title-desc', label: 'Title (Z-A)' },
-            ]}
+            options={searchPageSortOptions}
           />
 
           <IconButton shape="square" theme="dark" size="small">
@@ -124,6 +95,7 @@ export const SearchPage = () => {
               id={item.id}
               loadingPercentage={item.loadingPercentage}
               isLoaded={item.isLoaded}
+              source={item.type === 'ANIME' ? 'ANIWATCH' : 'YTS'}
             />
           ))}
         </ul>

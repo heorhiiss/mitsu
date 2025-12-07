@@ -47,6 +47,7 @@ interface Props {
   children: ReactNode;
   videoElementRef: RefObject<HTMLVideoElement | null>;
   containerRef: RefObject<HTMLDivElement | null>;
+  onMetadataLoaded: () => void;
 }
 
 type VideoData = Omit<VideoContext, 'videoElement'>;
@@ -55,7 +56,7 @@ const videoContext = createContext<VideoContext>({} as VideoContext);
 
 const REWIND_TIME = 15;
 
-export const PlayerProvider: FC<Props> = ({ children, videoElementRef, containerRef }) => {
+export const PlayerProvider: FC<Props> = ({ children, videoElementRef, containerRef, onMetadataLoaded }) => {
   const [videoData, setVideoData] = useState<VideoData>({} as VideoData);
 
   const { currentEpisode, episodes } = useMedia();
@@ -161,8 +162,6 @@ export const PlayerProvider: FC<Props> = ({ children, videoElementRef, container
     const handleLoadedMetadata = (e: Event) => {
       const target = e.target as HTMLVideoElement;
 
-      console.log(hasEnglishSubs);
-
       mergeState({
         duration: target.duration,
         currentTime: target.currentTime,
@@ -178,6 +177,7 @@ export const PlayerProvider: FC<Props> = ({ children, videoElementRef, container
         isFullScreen: false,
         subtitlesLang: hasEnglishSubs ? 'eng' : null,
       });
+      onMetadataLoaded();
     };
 
     const handleProgress = (e: Event) => {
